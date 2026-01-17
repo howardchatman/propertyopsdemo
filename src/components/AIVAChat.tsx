@@ -9,18 +9,19 @@ import {
   Phone,
   PhoneOff,
   Calendar,
-  Home,
+  Building2,
   Sparkles,
   Bot,
   User,
   Minimize2,
-  BedDouble,
-  Bath,
-  Square,
+  Wrench,
+  DollarSign,
   MapPin,
   Clock,
   CheckCircle,
   Volume2,
+  AlertTriangle,
+  FileText,
 } from "lucide-react";
 
 interface Message {
@@ -29,139 +30,149 @@ interface Message {
   text: string;
   time: string;
   options?: string[];
-  listings?: typeof mockListings;
+  properties?: typeof mockProperties;
   calendar?: boolean;
   callStarted?: boolean;
+  workOrders?: typeof mockWorkOrders;
 }
 
-// Mock listings data
-const mockListings = [
+// Mock properties data for property management
+const mockProperties = [
   {
     id: 1,
-    title: "Modern Lakefront Estate",
-    address: "123 Lakeview Drive",
-    price: 1250000,
-    beds: 5,
-    baths: 4,
-    sqft: 4200,
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&q=80",
-    tag: "New Listing",
+    title: "Riverside Office Complex",
+    address: "123 Commerce Drive",
+    type: "Commercial",
+    units: 24,
+    occupancy: 92,
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&q=80",
+    tag: "High Occupancy",
   },
   {
     id: 2,
-    title: "Downtown Luxury Penthouse",
-    address: "456 Main Street",
-    price: 895000,
-    beds: 3,
-    baths: 2,
-    sqft: 2100,
-    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80",
-    tag: "Featured",
+    title: "Harbor View Apartments",
+    address: "456 Marina Boulevard",
+    type: "Residential",
+    units: 48,
+    occupancy: 96,
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80",
+    tag: "Premium",
   },
   {
     id: 3,
-    title: "Charming Colonial Home",
-    address: "789 Oak Street",
-    price: 675000,
-    beds: 4,
-    baths: 3,
-    sqft: 2800,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80",
-    tag: "Open House",
+    title: "Industrial Distribution Center",
+    address: "789 Logistics Way",
+    type: "Warehouse",
+    units: 8,
+    occupancy: 100,
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=400&q=80",
+    tag: "Full",
   },
 ];
 
-// Mock available times
+// Mock work orders data
+const mockWorkOrders = [
+  {
+    id: "WO-1234",
+    title: "HVAC Repair - Unit 12B",
+    property: "Harbor View Apartments",
+    priority: "High",
+    status: "In Progress",
+    assignedTo: "ABC Mechanical",
+  },
+  {
+    id: "WO-1235",
+    title: "Parking Lot Lighting",
+    property: "Riverside Office Complex",
+    priority: "Medium",
+    status: "Scheduled",
+    assignedTo: "City Electric Co.",
+  },
+  {
+    id: "WO-1236",
+    title: "Loading Dock Door",
+    property: "Industrial Distribution Center",
+    priority: "High",
+    status: "Pending Approval",
+    assignedTo: "Unassigned",
+  },
+];
+
+// Mock available times for maintenance scheduling
 const mockTimes = [
-  { date: "Tomorrow", slots: ["10:00 AM", "2:00 PM", "4:30 PM"] },
-  { date: "Wednesday", slots: ["9:00 AM", "11:30 AM", "3:00 PM"] },
-  { date: "Thursday", slots: ["10:00 AM", "1:00 PM", "5:00 PM"] },
+  { date: "Tomorrow", slots: ["8:00 AM", "11:00 AM", "2:00 PM"] },
+  { date: "Wednesday", slots: ["9:00 AM", "1:00 PM", "4:00 PM"] },
+  { date: "Thursday", slots: ["8:00 AM", "10:00 AM", "3:00 PM"] },
 ];
 
 const initialMessages: Message[] = [
   {
     id: 1,
     sender: "ai",
-    text: "Hi! I'm AIVA, your AI real estate assistant. I'm here 24/7 to help you find your perfect home. How can I assist you today?",
+    text: "Hi! I'm AIVA, your AI property management assistant. I'm here 24/7 to help with maintenance requests, tenant inquiries, and property operations. How can I assist you today?",
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     options: [
-      "I'm looking to buy a home",
-      "I want to sell my property",
-      "Schedule a showing",
-      "Get a home valuation",
+      "Report a maintenance issue",
+      "Check work order status",
+      "Schedule vendor appointment",
+      "View property overview",
     ],
   },
 ];
 
-const aiResponses: { [key: string]: { text: string; options?: string[]; listings?: typeof mockListings; calendar?: boolean } } = {
-  "i'm looking to buy a home": {
-    text: "That's exciting! I'd love to help you find your dream home. To give you the best recommendations, could you tell me what area you're interested in and your budget range?",
-    options: ["Under $400K", "$400K - $600K", "$600K - $1M", "Over $1M"],
+const aiResponses: { [key: string]: { text: string; options?: string[]; properties?: typeof mockProperties; calendar?: boolean; workOrders?: typeof mockWorkOrders } } = {
+  "report a maintenance issue": {
+    text: "I'll help you report a maintenance issue right away. What type of issue are you experiencing?",
+    options: ["Plumbing issue", "Electrical problem", "HVAC not working", "Structural/Safety concern"],
   },
-  "i want to sell my property": {
-    text: "I can definitely help with that! Would you like a free, instant AI-powered home valuation? Just share your address and I'll analyze recent sales in your area to give you an accurate estimate.",
-    options: ["Get home valuation", "Talk to an agent", "Learn about selling process"],
+  "check work order status": {
+    text: "Here are your current active work orders. Click on any to get more details or updates:",
+    workOrders: mockWorkOrders,
   },
-  "schedule a showing": {
-    text: "I'd be happy to schedule a showing for you! Here are some available time slots. Pick one that works best for you:",
+  "schedule vendor appointment": {
+    text: "I can help schedule a vendor appointment. Here are available time slots for this week:",
     calendar: true,
   },
-  "get a home valuation": {
-    text: "Great choice! Our AI valuation is 98% accurate and completely free. Just tell me your property address and I'll have your estimate in seconds.",
-    options: ["Enter my address", "How does it work?", "Talk to an agent"],
+  "view property overview": {
+    text: "Here's an overview of your managed properties. Each shows current occupancy and status:",
+    properties: mockProperties,
   },
-  "under $400k": {
-    text: "Perfect! We have 47 beautiful homes under $400K. Popular areas in this range include Riverside, Oak Park, and Westside. Would you like to see our top picks or filter by bedrooms?",
-    options: ["Show top picks", "2+ bedrooms", "3+ bedrooms", "Schedule tours"],
+  "plumbing issue": {
+    text: "I understand you're having a plumbing issue. Is this an emergency (active flooding, no water) or a routine repair (dripping faucet, slow drain)?",
+    options: ["Emergency - Need immediate help", "Routine repair", "Schedule inspection"],
   },
-  "$400k - $600k": {
-    text: "Great range! We have 83 stunning properties in this budget. This opens up neighborhoods like Downtown, Lakefront, and Cherry Hills. What's most important to you in a home?",
-    options: ["Modern updates", "Large yard", "Good schools", "Show me options"],
+  "electrical problem": {
+    text: "Electrical issues can be serious. Is this a safety concern (sparking, burning smell) or a general issue (outlet not working, light fixture)?",
+    options: ["Safety concern - Urgent", "General electrical issue", "Schedule inspection"],
   },
-  "$600k - $1m": {
-    text: "Excellent! In this range, you'll find premium homes in our most desirable neighborhoods. We have 52 listings with luxury features. Would you like me to show you our bestsellers?",
-    options: ["Show luxury homes", "Waterfront options", "New construction", "Schedule tours"],
+  "hvac not working": {
+    text: "I'm sorry your HVAC isn't working properly. What's the issue you're experiencing?",
+    options: ["No heating", "No cooling", "Strange noises", "Thermostat issues"],
   },
-  "over $1m": {
-    text: "You're looking at our premium collection! We have exclusive access to 28 luxury properties, including estates and waterfront homes. Would you like a private showing with our luxury specialist?",
-    options: ["View luxury collection", "Private showing", "Talk to specialist"],
+  "structural/safety concern": {
+    text: "Safety is our top priority. I'm escalating this to our emergency response team immediately. Can you describe the concern?",
+    options: ["Ceiling/Roof damage", "Foundation issue", "Fire/Smoke", "Other urgent issue"],
   },
-  "show top picks": {
-    text: "Here are our top-rated properties that match your criteria. Each one has been hand-selected based on value, location, and features:",
-    listings: mockListings,
+  "emergency - need immediate help": {
+    text: "I've flagged this as an EMERGENCY. Our on-call maintenance team has been notified and will contact you within 15 minutes. In the meantime, if there's active flooding, please locate your unit's water shutoff valve. Is there anything else you need?",
+    options: ["I need help finding shutoff", "Contact me by phone", "I'll wait for the call"],
   },
-  "show me options": {
-    text: "Here are some stunning homes in your price range. I've selected these based on the best value and most popular features:",
-    listings: mockListings,
-  },
-  "show luxury homes": {
-    text: "Here's our curated collection of luxury properties. These homes feature premium finishes, smart home technology, and prime locations:",
-    listings: mockListings,
-  },
-  "view luxury collection": {
-    text: "Our luxury collection features the finest estates in the area. Here are three standout properties:",
-    listings: mockListings,
-  },
-  "view featured listings": {
-    text: "Here are our featured listings - these properties are getting a lot of attention! Let me know if any catch your eye:",
-    listings: mockListings,
-  },
-  "schedule tours": {
-    text: "Great idea! Let me show you our available time slots. Pick a time that works for you and I'll confirm your showing:",
+  "routine repair": {
+    text: "I've created a routine maintenance request. Would you like to schedule a specific time for the repair?",
     calendar: true,
+  },
+  "show properties": {
+    text: "Here are your managed properties with current occupancy rates and status:",
+    properties: mockProperties,
+  },
+  "show work orders": {
+    text: "Here are your current work orders. I can help you update, reassign, or close any of these:",
+    workOrders: mockWorkOrders,
   },
   default: {
-    text: "Thanks for your interest! I can help you with buying, selling, scheduling showings, or getting a home valuation. What would you like to explore?",
-    options: ["Buy a home", "Sell my home", "Schedule showing", "Home valuation"],
+    text: "I can help you with maintenance requests, work orders, vendor scheduling, property oversight, and tenant inquiries. What would you like assistance with?",
+    options: ["Report maintenance issue", "Check work orders", "Schedule vendor", "Property overview"],
   },
-};
-
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(price);
 };
 
 export default function AIVAChat() {
@@ -213,7 +224,6 @@ export default function AIVAChat() {
 
   const startCall = async () => {
     if (!retellClient) {
-      // Show error in chat
       const errorMessage: Message = {
         id: messages.length + 1,
         sender: "ai",
@@ -243,11 +253,10 @@ export default function AIVAChat() {
         accessToken: data.data.access_token,
       });
 
-      // Add call started message
       const callMessage: Message = {
         id: messages.length + 1,
         sender: "ai",
-        text: "Connected! I'm now listening. Go ahead and tell me what you're looking for, and I'll help you find the perfect property.",
+        text: "Connected! I'm now listening. Tell me about your property management needs and I'll help right away.",
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         callStarted: true,
       };
@@ -259,7 +268,7 @@ export default function AIVAChat() {
       const errorMessage: Message = {
         id: messages.length + 1,
         sender: "ai",
-        text: "I couldn't start the voice call right now. This might be because voice calling isn't set up yet. Would you like to continue chatting instead?",
+        text: "I couldn't start the voice call right now. Would you like to continue chatting instead?",
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         options: ["Yes, let's chat", "Try call again"],
       };
@@ -276,9 +285,9 @@ export default function AIVAChat() {
     const endMessage: Message = {
       id: messages.length + 1,
       sender: "ai",
-      text: "Call ended. Thanks for chatting with me! Is there anything else I can help you with?",
+      text: "Call ended. Thanks for speaking with me! Is there anything else I can help you with?",
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      options: ["Schedule a showing", "View listings", "Get home valuation"],
+      options: ["Report maintenance", "View work orders", "Property overview"],
     };
     setMessages((prev) => [...prev, endMessage]);
   };
@@ -299,16 +308,20 @@ export default function AIVAChat() {
 
     const lowerText = text.toLowerCase();
 
-    // Check for special UI triggers first (listings, calendar)
-    let specialResponse: { text: string; options?: string[]; listings?: typeof mockListings; calendar?: boolean } | null = null;
+    // Check for special UI triggers first
+    let specialResponse: { text: string; options?: string[]; properties?: typeof mockProperties; calendar?: boolean; workOrders?: typeof mockWorkOrders } | null = null;
 
-    // Show listings for listing-related queries
-    if (lowerText.includes("show") && (lowerText.includes("listing") || lowerText.includes("home") || lowerText.includes("properties") || lowerText.includes("picks") || lowerText.includes("options"))) {
-      specialResponse = { text: "Here are some properties that match what you're looking for:", listings: mockListings };
+    // Show properties for property-related queries
+    if (lowerText.includes("show") && (lowerText.includes("propert") || lowerText.includes("building") || lowerText.includes("unit"))) {
+      specialResponse = { text: "Here are your managed properties with current status:", properties: mockProperties };
+    }
+    // Show work orders for work order queries
+    else if (lowerText.includes("work order") || lowerText.includes("maintenance") && lowerText.includes("status")) {
+      specialResponse = { text: "Here are your current work orders:", workOrders: mockWorkOrders };
     }
     // Show calendar for scheduling queries
-    else if (lowerText.includes("schedule") || lowerText.includes("showing") || lowerText.includes("tour") || lowerText.includes("appointment")) {
-      specialResponse = { text: "I'd be happy to schedule a showing for you! Here are our available time slots:", calendar: true };
+    else if (lowerText.includes("schedule") || lowerText.includes("appointment") || lowerText.includes("book")) {
+      specialResponse = { text: "Here are available time slots. Pick one that works for you:", calendar: true };
     }
 
     if (specialResponse) {
@@ -318,8 +331,9 @@ export default function AIVAChat() {
         text: specialResponse.text,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         options: specialResponse.options,
-        listings: specialResponse.listings,
+        properties: specialResponse.properties,
         calendar: specialResponse.calendar,
+        workOrders: specialResponse.workOrders,
       };
       setIsTyping(false);
       setMessages((prev) => [...prev, aiMessage]);
@@ -369,8 +383,9 @@ export default function AIVAChat() {
       text: response.text,
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       options: response.options,
-      listings: response.listings,
+      properties: response.properties,
       calendar: response.calendar,
+      workOrders: response.workOrders,
     };
 
     setIsTyping(false);
@@ -395,20 +410,20 @@ export default function AIVAChat() {
       const confirmMessage: Message = {
         id: messages.length + 2,
         sender: "ai",
-        text: `Perfect! I've reserved ${date} at ${time} for your showing. You'll receive a confirmation email shortly with all the details. Is there anything else I can help you with?`,
+        text: `Perfect! I've scheduled the appointment for ${date} at ${time}. You'll receive a confirmation email shortly with all the details. Is there anything else I can help you with?`,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        options: ["View more listings", "Get directions", "That's all, thanks!"],
+        options: ["View work orders", "Report another issue", "That's all, thanks!"],
       };
       setIsTyping(false);
       setMessages((prev) => [...prev, confirmMessage]);
     }, 1500);
   };
 
-  const handleListingClick = (listing: typeof mockListings[0]) => {
+  const handlePropertyClick = (property: typeof mockProperties[0]) => {
     const userMessage: Message = {
       id: messages.length + 1,
       sender: "user",
-      text: `Tell me more about ${listing.title}`,
+      text: `Tell me more about ${property.title}`,
       time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
     setMessages((prev) => [...prev, userMessage]);
@@ -418,9 +433,32 @@ export default function AIVAChat() {
       const detailMessage: Message = {
         id: messages.length + 2,
         sender: "ai",
-        text: `Great choice! ${listing.title} at ${listing.address} is a stunning ${listing.beds}-bedroom, ${listing.baths}-bathroom home with ${listing.sqft.toLocaleString()} sq ft of living space. Listed at ${formatPrice(listing.price)}, this property features modern amenities and is in a highly sought-after location. Would you like to schedule a showing?`,
+        text: `${property.title} at ${property.address} is a ${property.type.toLowerCase()} property with ${property.units} units. Current occupancy is ${property.occupancy}%. Would you like to see the maintenance history, pending work orders, or financial summary?`,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        options: ["Schedule a showing", "See similar homes", "Get more details"],
+        options: ["Maintenance history", "Open work orders", "Financial summary"],
+      };
+      setIsTyping(false);
+      setMessages((prev) => [...prev, detailMessage]);
+    }, 1500);
+  };
+
+  const handleWorkOrderClick = (workOrder: typeof mockWorkOrders[0]) => {
+    const userMessage: Message = {
+      id: messages.length + 1,
+      sender: "user",
+      text: `Details for ${workOrder.id}`,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    };
+    setMessages((prev) => [...prev, userMessage]);
+    setIsTyping(true);
+
+    setTimeout(() => {
+      const detailMessage: Message = {
+        id: messages.length + 2,
+        sender: "ai",
+        text: `Work Order ${workOrder.id}: "${workOrder.title}" at ${workOrder.property}. Priority: ${workOrder.priority}. Status: ${workOrder.status}. Assigned to: ${workOrder.assignedTo}. What would you like to do?`,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        options: ["Update status", "Reassign vendor", "Add notes", "Close work order"],
       };
       setIsTyping(false);
       setMessages((prev) => [...prev, detailMessage]);
@@ -434,10 +472,10 @@ export default function AIVAChat() {
       } else {
         startCall();
       }
-    } else if (action === "schedule") {
-      handleSendMessage("Schedule a showing");
-    } else if (action === "listings") {
-      handleSendMessage("View featured listings");
+    } else if (action === "maintenance") {
+      handleSendMessage("Report a maintenance issue");
+    } else if (action === "properties") {
+      handleSendMessage("View property overview");
     }
   };
 
@@ -452,7 +490,7 @@ export default function AIVAChat() {
         className={`fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full shadow-2xl flex items-center justify-center transition-all transform hover:scale-110 ${
           isOpen
             ? "bg-gray-800 rotate-0"
-            : "bg-gradient-to-br from-emerald-400 to-teal-500"
+            : "bg-gradient-to-br from-forest-500 to-forest-700"
         }`}
       >
         {isOpen ? (
@@ -462,7 +500,7 @@ export default function AIVAChat() {
         )}
         {/* Pulse effect */}
         {!isOpen && (
-          <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25" />
+          <span className="absolute inset-0 rounded-full bg-forest-400 animate-ping opacity-25" />
         )}
       </button>
 
@@ -470,15 +508,15 @@ export default function AIVAChat() {
       {isOpen && !isMinimized && (
         <div className="fixed bottom-28 right-6 z-50 w-96 max-w-[calc(100vw-3rem)] bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col" style={{ height: "600px" }}>
           {/* Header */}
-          <div className="bg-gradient-to-r from-emerald-500 to-teal-600 p-4 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-forest-600 to-forest-700 p-4 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-gold-400" />
               </div>
               <div>
                 <h4 className="font-semibold text-white">AIVA</h4>
                 <div className="flex items-center space-x-1">
-                  <span className="w-2 h-2 bg-green-300 rounded-full animate-pulse" />
+                  <span className="w-2 h-2 bg-gold-400 rounded-full animate-pulse" />
                   <span className="text-xs text-white/80">Online 24/7</span>
                 </div>
               </div>
@@ -503,7 +541,7 @@ export default function AIVAChat() {
                   ? "bg-red-100 text-red-600 border-red-200 hover:bg-red-200"
                   : isConnecting
                   ? "bg-yellow-100 text-yellow-600 border-yellow-200"
-                  : "bg-white text-gray-600 border-gray-200 hover:bg-emerald-50 hover:text-emerald-600"
+                  : "bg-white text-gray-600 border-gray-200 hover:bg-forest-50 hover:text-forest-600"
               }`}
             >
               {isCallActive ? (
@@ -524,27 +562,27 @@ export default function AIVAChat() {
               )}
             </button>
             <button
-              onClick={() => handleQuickAction("schedule")}
-              className="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-sm text-gray-600 hover:bg-emerald-50 hover:text-emerald-600 transition-colors border border-gray-200"
+              onClick={() => handleQuickAction("maintenance")}
+              className="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-sm text-gray-600 hover:bg-forest-50 hover:text-forest-600 transition-colors border border-gray-200"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Schedule</span>
+              <Wrench className="w-4 h-4" />
+              <span>Maintenance</span>
             </button>
             <button
-              onClick={() => handleQuickAction("listings")}
-              className="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-sm text-gray-600 hover:bg-emerald-50 hover:text-emerald-600 transition-colors border border-gray-200"
+              onClick={() => handleQuickAction("properties")}
+              className="flex items-center space-x-1 px-3 py-1.5 bg-white rounded-full text-sm text-gray-600 hover:bg-forest-50 hover:text-forest-600 transition-colors border border-gray-200"
             >
-              <Home className="w-4 h-4" />
-              <span>Listings</span>
+              <Building2 className="w-4 h-4" />
+              <span>Properties</span>
             </button>
           </div>
 
           {/* Active Call Indicator */}
           {isCallActive && (
-            <div className="bg-green-50 border-b border-green-100 px-4 py-3 flex items-center justify-between">
+            <div className="bg-forest-50 border-b border-forest-100 px-4 py-3 flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <Volume2 className="w-5 h-5 text-green-600 animate-pulse" />
-                <span className="text-sm font-medium text-green-700">Voice call active - AIVA is listening</span>
+                <Volume2 className="w-5 h-5 text-forest-600 animate-pulse" />
+                <span className="text-sm font-medium text-forest-700">Voice call active - AIVA is listening</span>
               </div>
               <button
                 onClick={endCall}
@@ -565,14 +603,14 @@ export default function AIVAChat() {
                   }`}
                 >
                   {message.sender === "ai" && (
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mr-2 flex-shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center mr-2 flex-shrink-0">
                       <Bot className="w-4 h-4 text-white" />
                     </div>
                   )}
                   <div
                     className={`max-w-[75%] ${
                       message.sender === "user"
-                        ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-2xl rounded-tr-sm"
+                        ? "bg-gradient-to-r from-forest-600 to-forest-700 text-white rounded-2xl rounded-tr-sm"
                         : "bg-white text-gray-800 rounded-2xl rounded-tl-sm shadow-sm border border-gray-100"
                     } px-4 py-3`}
                   >
@@ -593,51 +631,90 @@ export default function AIVAChat() {
                 </div>
 
                 {/* Property Cards */}
-                {message.sender === "ai" && message.listings && (
+                {message.sender === "ai" && message.properties && (
                   <div className="mt-3 ml-10 space-y-3">
-                    {message.listings.map((listing) => (
+                    {message.properties.map((property) => (
                       <div
-                        key={listing.id}
-                        onClick={() => handleListingClick(listing)}
+                        key={property.id}
+                        onClick={() => handlePropertyClick(property)}
                         className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
                       >
                         <div className="flex">
                           <div className="w-24 h-24 flex-shrink-0">
                             <img
-                              src={listing.image}
-                              alt={listing.title}
+                              src={property.image}
+                              alt={property.title}
                               className="w-full h-full object-cover"
                             />
                           </div>
                           <div className="flex-1 p-3">
                             <div className="flex items-start justify-between">
                               <div>
-                                <h4 className="font-semibold text-gray-900 text-sm leading-tight">{listing.title}</h4>
+                                <h4 className="font-semibold text-gray-900 text-sm leading-tight">{property.title}</h4>
                                 <div className="flex items-center text-gray-500 text-xs mt-0.5">
                                   <MapPin className="w-3 h-3 mr-0.5" />
-                                  {listing.address}
+                                  {property.address}
                                 </div>
                               </div>
-                              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">
-                                {listing.tag}
+                              <span className="text-xs bg-forest-100 text-forest-700 px-2 py-0.5 rounded-full font-medium">
+                                {property.tag}
                               </span>
                             </div>
-                            <p className="text-emerald-600 font-bold text-sm mt-1">{formatPrice(listing.price)}</p>
+                            <p className="text-forest-600 font-bold text-sm mt-1">{property.occupancy}% Occupied</p>
                             <div className="flex items-center space-x-3 mt-1 text-gray-500 text-xs">
                               <span className="flex items-center">
-                                <BedDouble className="w-3 h-3 mr-0.5" />
-                                {listing.beds}
+                                <Building2 className="w-3 h-3 mr-0.5" />
+                                {property.units} units
                               </span>
                               <span className="flex items-center">
-                                <Bath className="w-3 h-3 mr-0.5" />
-                                {listing.baths}
-                              </span>
-                              <span className="flex items-center">
-                                <Square className="w-3 h-3 mr-0.5" />
-                                {listing.sqft.toLocaleString()}
+                                <FileText className="w-3 h-3 mr-0.5" />
+                                {property.type}
                               </span>
                             </div>
                           </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Work Order Cards */}
+                {message.sender === "ai" && message.workOrders && (
+                  <div className="mt-3 ml-10 space-y-2">
+                    {message.workOrders.map((workOrder) => (
+                      <div
+                        key={workOrder.id}
+                        onClick={() => handleWorkOrderClick(workOrder)}
+                        className="bg-white rounded-xl p-3 shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all"
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <div className="flex items-center space-x-2">
+                              <span className="text-xs font-mono text-gray-500">{workOrder.id}</span>
+                              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                                workOrder.priority === "High"
+                                  ? "bg-red-100 text-red-700"
+                                  : "bg-gold-100 text-gold-700"
+                              }`}>
+                                {workOrder.priority}
+                              </span>
+                            </div>
+                            <h4 className="font-semibold text-gray-900 text-sm mt-1">{workOrder.title}</h4>
+                            <p className="text-xs text-gray-500 mt-0.5">{workOrder.property}</p>
+                          </div>
+                          <span className={`text-xs px-2 py-1 rounded font-medium ${
+                            workOrder.status === "In Progress"
+                              ? "bg-blue-100 text-blue-700"
+                              : workOrder.status === "Scheduled"
+                              ? "bg-forest-100 text-forest-700"
+                              : "bg-gray-100 text-gray-700"
+                          }`}>
+                            {workOrder.status}
+                          </span>
+                        </div>
+                        <div className="flex items-center mt-2 text-xs text-gray-500">
+                          <Wrench className="w-3 h-3 mr-1" />
+                          {workOrder.assignedTo}
                         </div>
                       </div>
                     ))}
@@ -648,7 +725,7 @@ export default function AIVAChat() {
                 {message.sender === "ai" && message.calendar && (
                   <div className="mt-3 ml-10 bg-white rounded-xl p-4 shadow-sm border border-gray-100">
                     <div className="flex items-center space-x-2 mb-3">
-                      <Calendar className="w-5 h-5 text-emerald-600" />
+                      <Calendar className="w-5 h-5 text-forest-600" />
                       <span className="font-semibold text-gray-900">Available Times</span>
                     </div>
                     <div className="space-y-3">
@@ -663,7 +740,7 @@ export default function AIVAChat() {
                               <button
                                 key={slot}
                                 onClick={() => handleTimeSelect(day.date, slot)}
-                                className="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-sm rounded-lg hover:bg-emerald-100 transition-colors font-medium"
+                                className="px-3 py-1.5 bg-forest-50 text-forest-700 text-sm rounded-lg hover:bg-forest-100 transition-colors font-medium"
                               >
                                 {slot}
                               </button>
@@ -677,20 +754,20 @@ export default function AIVAChat() {
 
                 {/* Call Started Indicator */}
                 {message.sender === "ai" && message.callStarted && (
-                  <div className="mt-2 ml-10 flex items-center space-x-2 text-green-600 text-sm">
+                  <div className="mt-2 ml-10 flex items-center space-x-2 text-forest-600 text-sm">
                     <CheckCircle className="w-4 h-4" />
                     <span>Voice call connected</span>
                   </div>
                 )}
 
                 {/* Quick Reply Options */}
-                {message.sender === "ai" && message.options && !message.listings && !message.calendar && (
+                {message.sender === "ai" && message.options && !message.properties && !message.calendar && !message.workOrders && (
                   <div className="flex flex-wrap gap-2 mt-3 ml-10">
                     {message.options.map((option) => (
                       <button
                         key={option}
                         onClick={() => handleOptionClick(option)}
-                        className="px-3 py-1.5 bg-white border border-emerald-200 text-emerald-600 text-sm rounded-full hover:bg-emerald-50 transition-colors"
+                        className="px-3 py-1.5 bg-white border border-forest-200 text-forest-600 text-sm rounded-full hover:bg-forest-50 transition-colors"
                       >
                         {option}
                       </button>
@@ -703,7 +780,7 @@ export default function AIVAChat() {
             {/* Typing indicator */}
             {isTyping && (
               <div className="flex justify-start">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center mr-2">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center mr-2">
                   <Bot className="w-4 h-4 text-white" />
                 </div>
                 <div className="bg-white rounded-2xl rounded-tl-sm shadow-sm border border-gray-100 px-4 py-3">
@@ -728,11 +805,11 @@ export default function AIVAChat() {
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={(e) => e.key === "Enter" && handleSendMessage(inputValue)}
                 placeholder="Type a message..."
-                className="flex-1 px-4 py-3 bg-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 px-4 py-3 bg-gray-100 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest-500"
               />
               <button
                 onClick={() => handleSendMessage(inputValue)}
-                className="p-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl hover:shadow-lg transition-all"
+                className="p-3 bg-gradient-to-r from-forest-600 to-forest-700 text-white rounded-xl hover:shadow-lg transition-all"
               >
                 <Send className="w-5 h-5" />
               </button>
@@ -751,7 +828,7 @@ export default function AIVAChat() {
           className="fixed bottom-28 right-6 z-50 bg-white rounded-2xl shadow-xl p-4 cursor-pointer hover:shadow-2xl transition-all border border-gray-100"
         >
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center">
               <Bot className="w-5 h-5 text-white" />
             </div>
             <div>

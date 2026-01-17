@@ -2,9 +2,7 @@ export const revalidate = 0;
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import FeaturedListings from "@/components/FeaturedListings";
-import HomeValuation from "@/components/HomeValuation";
-import WhyChooseUs from "@/components/WhyChooseUs";
+import Features from "@/components/Features";
 import Testimonials from "@/components/Testimonials";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -17,9 +15,7 @@ export default function Home() {
       <Navbar />
       <LeadCaptureWrapper delay={5000} source="landing_page" />
       <Hero />
-      <FeaturedListings />
-      <HomeValuation />
-      <WhyChooseUs />
+      <Features />
       <Testimonials />
       <ContactSection />
       <Footer />

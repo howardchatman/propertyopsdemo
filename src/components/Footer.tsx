@@ -8,37 +8,40 @@ import {
   Instagram,
   Twitter,
   Linkedin,
+  Warehouse,
 } from "lucide-react";
 import Link from "next/link";
 
+const AIVA_PHONE = "(713) 999-2094";
+
 const footerLinks = {
-  buying: [
-    { name: "Search Homes", href: "/listings" },
-    { name: "Featured Properties", href: "/#featured" },
-    { name: "New Listings", href: "/listings?filter=new" },
-    { name: "Open Houses", href: "/listings?filter=openhouse" },
-    { name: "First Time Buyers", href: "/listings" },
+  features: [
+    { name: "Property Management", href: "/features/properties" },
+    { name: "Maintenance Tracking", href: "/features/maintenance" },
+    { name: "Accounting & Invoicing", href: "/features/accounting" },
+    { name: "Compliance & Documents", href: "/features/compliance" },
+    { name: "AI Phone Agent", href: "/#features" },
   ],
-  selling: [
-    { name: "Free Home Valuation", href: "/#valuation" },
-    { name: "Selling Process", href: "/#valuation" },
-    { name: "Market Analysis", href: "/#valuation" },
-    { name: "Pricing Strategy", href: "/#valuation" },
-    { name: "Home Staging Tips", href: "/#contact" },
+  solutions: [
+    { name: "Apartment Complexes", href: "/properties" },
+    { name: "Commercial Properties", href: "/properties" },
+    { name: "Warehouses & Industrial", href: "/properties" },
+    { name: "Office Buildings", href: "/properties" },
+    { name: "Mixed-Use Properties", href: "/properties" },
   ],
   company: [
     { name: "About Us", href: "/about" },
-    { name: "Our Team", href: "/about#team" },
-    { name: "Testimonials", href: "/#testimonials" },
-    { name: "Contact Us", href: "/#contact" },
+    { name: "Contact", href: "/#contact" },
+    { name: "Pricing", href: "/#pricing" },
     { name: "Careers", href: "/about" },
+    { name: "Blog", href: "/about" },
   ],
   resources: [
-    { name: "Mortgage Calculator", href: "/#contact" },
-    { name: "Buying Guide", href: "/listings" },
-    { name: "Selling Guide", href: "/#valuation" },
-    { name: "Blog", href: "/about" },
-    { name: "FAQ", href: "/#contact" },
+    { name: "Help Center", href: "/#contact" },
+    { name: "API Documentation", href: "/#contact" },
+    { name: "Integration Partners", href: "/#contact" },
+    { name: "Case Studies", href: "/about" },
+    { name: "Webinars", href: "/#contact" },
   ],
 };
 
@@ -58,50 +61,50 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="col-span-2">
             <Link href="/" className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
-                <span className="text-white font-bold text-2xl">C</span>
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-forest-400 to-forest-600 flex items-center justify-center">
+                <Warehouse className="w-7 h-7 text-white" />
               </div>
               <div>
-                <span className="font-bold text-xl text-white">Chatman</span>
-                <span className="font-light text-xl text-emerald-400"> Real Estate</span>
+                <span className="font-bold text-xl text-white">Property</span>
+                <span className="font-bold text-xl text-forest-400">Ops</span>
               </div>
             </Link>
             <p className="text-gray-400 mb-6 max-w-xs">
-              Your trusted partner in finding the perfect home. Available 24/7 with AI-powered assistance.
+              The all-in-one property management operations platform. Manage everything from maintenance to accounting with AI-powered automation.
             </p>
 
             {/* Contact Info */}
             <div className="space-y-3">
               <a
-                href="tel:+18327707998"
-                className="flex items-center space-x-3 text-gray-400 hover:text-emerald-400 transition-colors"
+                href={`tel:${AIVA_PHONE.replace(/[^0-9]/g, '')}`}
+                className="flex items-center space-x-3 text-gray-400 hover:text-forest-400 transition-colors"
               >
                 <Phone className="w-5 h-5" />
-                <span>(832) 770-7998</span>
+                <span>{AIVA_PHONE}</span>
               </a>
               <a
-                href="mailto:hello@chatmanrealestate.com"
-                className="flex items-center space-x-3 text-gray-400 hover:text-emerald-400 transition-colors"
+                href="mailto:hello@propertyops.com"
+                className="flex items-center space-x-3 text-gray-400 hover:text-forest-400 transition-colors"
               >
                 <Mail className="w-5 h-5" />
-                <span>hello@chatmanrealestate.com</span>
+                <span>hello@propertyops.com</span>
               </a>
               <div className="flex items-center space-x-3 text-gray-400">
                 <MapPin className="w-5 h-5" />
-                <span>123 Main Street, Oakwood, CA</span>
+                <span>Houston, TX</span>
               </div>
             </div>
           </div>
 
-          {/* Buying Links */}
+          {/* Features Links */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Buying</h4>
+            <h4 className="font-semibold text-white mb-4">Features</h4>
             <ul className="space-y-3">
-              {footerLinks.buying.map((link) => (
+              {footerLinks.features.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-emerald-400 transition-colors"
+                    className="text-gray-400 hover:text-forest-400 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -110,15 +113,15 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Selling Links */}
+          {/* Solutions Links */}
           <div>
-            <h4 className="font-semibold text-white mb-4">Selling</h4>
+            <h4 className="font-semibold text-white mb-4">Solutions</h4>
             <ul className="space-y-3">
-              {footerLinks.selling.map((link) => (
+              {footerLinks.solutions.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-emerald-400 transition-colors"
+                    className="text-gray-400 hover:text-forest-400 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -135,7 +138,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-emerald-400 transition-colors"
+                    className="text-gray-400 hover:text-forest-400 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -152,7 +155,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-gray-400 hover:text-emerald-400 transition-colors"
+                    className="text-gray-400 hover:text-forest-400 transition-colors"
                   >
                     {link.name}
                   </a>
@@ -168,16 +171,16 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <h4 className="font-semibold text-white mb-1">Get New Listings First</h4>
-              <p className="text-gray-400 text-sm">Subscribe to receive the latest properties in your inbox.</p>
+              <h4 className="font-semibold text-white mb-1">Stay Updated</h4>
+              <p className="text-gray-400 text-sm">Get product updates and property management tips.</p>
             </div>
             <div className="flex w-full md:w-auto">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-64 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 md:w-64 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-forest-500"
               />
-              <button className="px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-r-xl font-semibold hover:shadow-lg transition-all">
+              <button className="px-6 py-3 bg-gradient-to-r from-forest-500 to-forest-700 text-white rounded-r-xl font-semibold hover:shadow-lg transition-all">
                 Subscribe
               </button>
             </div>
@@ -191,11 +194,11 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             {/* Copyright */}
             <div className="flex flex-col md:flex-row items-center gap-2 text-gray-400 text-sm">
-              <span>© {new Date().getFullYear()} Chatman Real Estate. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} PropertyOps. All rights reserved.</span>
               <span className="hidden md:inline">•</span>
               <div className="flex items-center gap-4">
-                <Link href="/privacy" className="hover:text-emerald-400 transition-colors">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-emerald-400 transition-colors">Terms of Service</Link>
+                <Link href="/privacy" className="hover:text-forest-400 transition-colors">Privacy Policy</Link>
+                <Link href="/terms" className="hover:text-forest-400 transition-colors">Terms of Service</Link>
               </div>
             </div>
 
@@ -206,7 +209,7 @@ export default function Footer() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-emerald-500 hover:text-white transition-all"
+                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-forest-500 hover:text-white transition-all"
                 >
                   <social.icon className="w-5 h-5" />
                 </a>

@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, Send, Check } from "lucide-react";
-import CallButton from "./CallButton";
+import { Phone, Mail, MapPin, Clock, Send, Check, Bot } from "lucide-react";
+
+const AIVA_PHONE = "(713) 999-2094";
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    company: "",
+    properties: "",
     message: "",
-    preferredContact: "email",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,11 +26,7 @@ export default function ContactSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
-          preferredContact: formData.preferredContact,
+          ...formData,
           source: "contact_form",
         }),
       });
@@ -41,8 +39,9 @@ export default function ContactSection() {
             name: "",
             email: "",
             phone: "",
+            company: "",
+            properties: "",
             message: "",
-            preferredContact: "email",
           });
         }, 3000);
       }
@@ -59,59 +58,68 @@ export default function ContactSection() {
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Left - Contact Info */}
           <div>
+            <span className="inline-block px-4 py-1 bg-forest-100 text-forest-700 rounded-full text-sm font-medium mb-4">
+              Get Started
+            </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Get in Touch
+              Ready to Transform Your Property Operations?
             </h2>
             <p className="text-lg text-gray-600 mb-8">
-              Ready to find your dream home or sell your property? Our team is here to help 24/7. Reach out and we&apos;ll respond instantly.
+              Schedule a personalized demo and see how PropertyOps can streamline your property management. Our team is available 24/7 with AIVA, our AI assistant.
             </p>
 
             {/* Contact Methods */}
             <div className="space-y-6 mb-8">
-              <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                  <Phone className="w-6 h-6 text-emerald-600" />
+              <div className="flex items-start space-x-4 p-4 bg-gradient-to-r from-gold-50 to-gold-100 rounded-xl border border-gold-200">
+                <div className="w-12 h-12 rounded-xl bg-gold-500 flex items-center justify-center flex-shrink-0">
+                  <Bot className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900">Talk to AI Assistant</h3>
-                  <p className="text-gray-500 text-sm mb-3">Available 24/7 with instant AI response</p>
-                  <CallButton variant="default" />
+                  <h3 className="font-semibold text-gray-900">Talk to AIVA</h3>
+                  <p className="text-gray-500 text-sm mb-3">Our AI assistant is available 24/7</p>
+                  <a
+                    href={`tel:${AIVA_PHONE.replace(/[^0-9]/g, '')}`}
+                    className="inline-flex items-center space-x-2 px-4 py-2 bg-gold-500 text-white rounded-lg font-medium hover:bg-gold-600 transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>{AIVA_PHONE}</span>
+                  </a>
                 </div>
               </div>
 
               <a
-                href="mailto:hello@chatmanrealestate.com"
-                className="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-emerald-50 transition-colors group"
+                href="mailto:hello@propertyops.com"
+                className="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-forest-50 transition-colors group"
               >
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-200 transition-colors">
-                  <Mail className="w-6 h-6 text-emerald-600" />
+                <div className="w-12 h-12 rounded-xl bg-forest-100 flex items-center justify-center flex-shrink-0 group-hover:bg-forest-200 transition-colors">
+                  <Mail className="w-6 h-6 text-forest-600" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Email Us</h3>
-                  <p className="text-emerald-600 font-medium">hello@chatmanrealestate.com</p>
-                  <p className="text-gray-500 text-sm">We respond within minutes</p>
+                  <p className="text-forest-600 font-medium">hello@propertyops.com</p>
+                  <p className="text-gray-500 text-sm">We respond within the hour</p>
                 </div>
               </a>
 
               <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-6 h-6 text-emerald-600" />
+                <div className="w-12 h-12 rounded-xl bg-forest-100 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-6 h-6 text-forest-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Visit Us</h3>
-                  <p className="text-gray-600">123 Main Street, Suite 100</p>
-                  <p className="text-gray-500 text-sm">Oakwood, CA 90210</p>
+                  <h3 className="font-semibold text-gray-900">Headquarters</h3>
+                  <p className="text-gray-600">Houston, TX</p>
+                  <p className="text-gray-500 text-sm">Serving clients nationwide</p>
                 </div>
               </div>
 
               <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-xl">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-6 h-6 text-emerald-600" />
+                <div className="w-12 h-12 rounded-xl bg-forest-100 flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-6 h-6 text-forest-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">Office Hours</h3>
-                  <p className="text-gray-600">Mon-Fri: 9AM - 7PM</p>
-                  <p className="text-gray-500 text-sm">AI assistant available 24/7</p>
+                  <h3 className="font-semibold text-gray-900">Support Hours</h3>
+                  <p className="text-gray-600">Mon-Fri: 8AM - 8PM CST</p>
+                  <p className="text-gray-500 text-sm">AIVA available 24/7</p>
                 </div>
               </div>
             </div>
@@ -121,19 +129,19 @@ export default function ContactSection() {
           <div>
             <div className="bg-gray-50 rounded-2xl p-8">
               <h3 className="text-xl font-bold text-gray-900 mb-6">
-                Schedule a Consultation
+                Request a Demo
               </h3>
 
               {isSubmitted ? (
                 <div className="text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-4">
-                    <Check className="w-8 h-8 text-emerald-600" />
+                  <div className="w-16 h-16 rounded-full bg-forest-100 flex items-center justify-center mx-auto mb-4">
+                    <Check className="w-8 h-8 text-forest-600" />
                   </div>
                   <h4 className="text-xl font-bold text-gray-900 mb-2">
                     Thank You!
                   </h4>
                   <p className="text-gray-600">
-                    We&apos;ve received your message and will get back to you shortly.
+                    We&apos;ve received your request and will contact you shortly to schedule your demo.
                   </p>
                 </div>
               ) : (
@@ -141,7 +149,7 @@ export default function ContactSection() {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Name
+                        Name *
                       </label>
                       <input
                         type="text"
@@ -150,13 +158,13 @@ export default function ContactSection() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="John Smith"
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500"
                         required
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Phone
+                        Phone *
                       </label>
                       <input
                         type="tel"
@@ -164,8 +172,8 @@ export default function ContactSection() {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        placeholder="(832) 770-7998"
-                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="(555) 123-4567"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500"
                         required
                       />
                     </div>
@@ -173,7 +181,7 @@ export default function ContactSection() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Email
+                      Email *
                     </label>
                     <input
                       type="email"
@@ -181,88 +189,66 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
-                      placeholder="john@example.com"
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      placeholder="john@company.com"
+                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500"
                       required
                     />
                   </div>
 
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Company
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.company}
+                        onChange={(e) =>
+                          setFormData({ ...formData, company: e.target.value })
+                        }
+                        placeholder="Company Name"
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Number of Properties
+                      </label>
+                      <select
+                        value={formData.properties}
+                        onChange={(e) =>
+                          setFormData({ ...formData, properties: e.target.value })
+                        }
+                        className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500"
+                      >
+                        <option value="">Select range</option>
+                        <option value="1-10">1-10 properties</option>
+                        <option value="11-50">11-50 properties</option>
+                        <option value="51-200">51-200 properties</option>
+                        <option value="200+">200+ properties</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      How can we help?
+                      Tell us about your needs
                     </label>
                     <textarea
                       value={formData.message}
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Tell us about your real estate needs..."
+                      placeholder="What challenges are you looking to solve?"
                       rows={4}
-                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
-                      required
+                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-500 resize-none"
                     />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Preferred contact method
-                    </label>
-                    <div className="flex space-x-4">
-                      <label className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="contact"
-                          value="email"
-                          checked={formData.preferredContact === "email"}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              preferredContact: e.target.value,
-                            })
-                          }
-                          className="w-4 h-4 text-emerald-600"
-                        />
-                        <span className="text-gray-700">Email</span>
-                      </label>
-                      <label className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="contact"
-                          value="phone"
-                          checked={formData.preferredContact === "phone"}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              preferredContact: e.target.value,
-                            })
-                          }
-                          className="w-4 h-4 text-emerald-600"
-                        />
-                        <span className="text-gray-700">Phone</span>
-                      </label>
-                      <label className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                          type="radio"
-                          name="contact"
-                          value="text"
-                          checked={formData.preferredContact === "text"}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              preferredContact: e.target.value,
-                            })
-                          }
-                          className="w-4 h-4 text-emerald-600"
-                        />
-                        <span className="text-gray-700">Text</span>
-                      </label>
-                    </div>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold text-lg flex items-center justify-center space-x-2 hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-70"
+                    className="w-full py-4 bg-gradient-to-r from-forest-500 to-forest-700 text-white rounded-xl font-semibold text-lg flex items-center justify-center space-x-2 hover:shadow-lg hover:shadow-forest-500/25 transition-all disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>
@@ -272,10 +258,14 @@ export default function ContactSection() {
                     ) : (
                       <>
                         <Send className="w-5 h-5" />
-                        <span>Send Message</span>
+                        <span>Request Demo</span>
                       </>
                     )}
                   </button>
+
+                  <p className="text-xs text-gray-500 text-center">
+                    By submitting, you agree to our privacy policy. We&apos;ll never share your information.
+                  </p>
                 </form>
               )}
             </div>
